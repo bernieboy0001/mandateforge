@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>MandateForge — Long Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1920px; height:1080px; overflow:hidden; background:#0e1116; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; background:#0e1116; font-family:ui-sans-serif, system-ui, sans-serif; }
+      .masthead { position:absolute; top:34px; left:56px; right:56px; display:flex; justify-content:space-between; align-items:baseline; font:600 14px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing:0.18em; color:#8b877c; z-index:40; }
+      .masthead b { color:#c9a86a; font-weight:600; }
+      .progress { position:absolute; left:0; top:0; height:3px; width:100%; z-index:50; background:#c9a86a; transform-origin:left center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="304.170667" data-width="1920" data-height="1080">
+      <div class="progress" id="progress"></div>
+      <div class="masthead"><span><b>MANDATEFORGE</b> &nbsp;·&nbsp; LONG DEMO</span><span>SEPOLIA → LASNA → SEPOLIA</span></div>
+
+      <div
+        id="host-01"
+        data-composition-id="scene-01"
+        data-composition-src="compositions/scenes/01.html"
+        data-start="0"
+        data-duration="31.01"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-02"
+        data-composition-id="scene-02"
+        data-composition-src="compositions/scenes/02.html"
+        data-start="31.01"
+        data-duration="17.88"
+        data-track-index="1"
+      ></div>
+      <div
+        id="host-03"
+        data-composition-id="scene-03"
+        data-composition-src="compositions/scenes/03.html"
+        data-start="48.89"
+        data-duration="27.09"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-04"
+        data-composition-id="scene-04"
+        data-composition-src="compositions/scenes/04.html"
+        data-start="75.97"
+        data-duration="29.83"
+        data-track-index="1"
+      ></div>
+      <div
+        id="host-05"
+        data-composition-id="scene-05"
+        data-composition-src="compositions/scenes/05.html"
+        data-start="105.81"
+        data-duration="23.05"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-06"
+        data-composition-id="scene-06"
+        data-composition-src="compositions/scenes/06.html"
+        data-start="128.85"
+        data-duration="24.45"
+        data-track-index="1"
+      ></div>
+      <div
+        id="host-07"
+        data-composition-id="scene-07"
+        data-composition-src="compositions/scenes/07.html"
+        data-start="153.3"
+        data-duration="29.15"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-08"
+        data-composition-id="scene-08"
+        data-composition-src="compositions/scenes/08.html"
+        data-start="182.46"
+        data-duration="30"
+        data-track-index="1"
+      ></div>
+      <div
+        id="host-09"
+        data-composition-id="scene-09"
+        data-composition-src="compositions/scenes/09.html"
+        data-start="212.46"
+        data-duration="28.54"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-10"
+        data-composition-id="scene-10"
+        data-composition-src="compositions/scenes/10.html"
+        data-start="241"
+        data-duration="20.27"
+        data-track-index="1"
+      ></div>
+      <div
+        id="host-11"
+        data-composition-id="scene-11"
+        data-composition-src="compositions/scenes/11.html"
+        data-start="261.27"
+        data-duration="29.88"
+        data-track-index="0"
+      ></div>
+      <div
+        id="host-12"
+        data-composition-id="scene-12"
+        data-composition-src="compositions/scenes/12.html"
+        data-start="291.15"
+        data-duration="13.02"
+        data-track-index="1"
+      ></div>
+
+      <audio id="narration" src="audio/narration.wav" data-start="0" data-duration="304.170667" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 304.170667, ease: "none" }, 0);
+      tl.to({}, { duration: 304.170667 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

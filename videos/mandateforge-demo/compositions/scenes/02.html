@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>scene-02.html</title></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; background:#0e1116; color:#e9e6dd; font-family:ui-sans-serif, system-ui, sans-serif; }
+        .scene-wash { position:absolute; inset:0; background-image:linear-gradient(rgba(232,230,223,0.035) 1px, transparent 1px),linear-gradient(90deg,rgba(232,230,223,0.035) 1px, transparent 1px); background-size:64px 64px; }
+        .scene-wash:after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 40%, rgba(130,174,199,0.08), transparent 65%); }
+        .browser { position:absolute; left:56px; top:118px; width:1176px; }
+        .chrome { height:40px; display:flex; align-items:center; gap:8px; padding:0 16px; background:#1a1f27; border:1px solid rgba(232,230,223,0.18); border-bottom:none; border-radius:10px 10px 0 0; }
+        .dot { width:10px; height:10px; border-radius:50%; background:#39414d; }
+        .chrome-url { margin-left:14px; font:13px/1 ui-monospace, SFMono-Regular, monospace; color:#8b877c; }
+        .screen { position:relative; width:1176px; height:860px; overflow:hidden; border:1px solid rgba(232,230,223,0.18); border-radius:0 0 10px 10px; background:#0e1116; }
+        .screen img { display:block; width:100%; height:100%; object-fit:cover; }
+        .screen-scan { position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(232,230,223,0.05), inset 0 0 80px rgba(0,0,0,0.35); }
+        .panel { position:absolute; left:1276px; top:132px; width:588px; bottom:88px; display:flex; flex-direction:column; }
+        .eyebrow { font:600 15px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing:0.2em; color:#c9a86a; }
+        .title { margin-top:20px; font-size:48px; line-height:1.08; font-weight:600; letter-spacing:-0.03em; color:#e9e6dd; max-width:560px; }
+        .button-card { position:relative; margin-top:28px; padding:16px 18px; border:1px solid rgba(130,174,199,0.55); border-radius:8px; background:#16242c; display:flex; align-items:center; gap:16px; }
+        .click-label { font:600 12px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing:0.16em; color:#82aec7; }
+        .button-text { font-size:21px; line-height:1.2; color:#e9e6dd; font-weight:500; }
+        .click-ring { position:absolute; left:50%; top:50%; width:36px; height:36px; margin-left:-18px; margin-top:-18px; border:2px solid #c9a86a; border-radius:50%; }
+        .rule { height:1px; background:rgba(232,230,223,0.18); margin:26px 0 22px; }
+        .bullets { display:flex; flex-direction:column; gap:15px; }
+        .bullet { display:flex; gap:12px; align-items:flex-start; font-size:20px; line-height:1.4; color:#ada89b; }
+        .marker { flex:0 0 7px; width:7px; height:7px; margin-top:10px; background:#c9a86a; }
+        .spacer { flex:1 1 auto; min-height:12px; }
+        .chips { display:flex; flex-wrap:wrap; gap:8px; }
+        .chip { padding:7px 11px; border:1px solid rgba(232,230,223,0.18); border-radius:5px; font:600 13px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing:0.08em; color:#e9e6dd; background:rgba(20,24,31,0.85); }
+        .hash { margin-top:14px; font:14px/1.45 ui-monospace, SFMono-Regular, monospace; color:#82aec7; word-break:break-all; }
+        .scene-count { position:absolute; right:56px; bottom:34px; font:600 13px/1 ui-monospace, SFMono-Regular, monospace; letter-spacing:0.18em; color:#8b877c; }
+
+      </style>
+      <div id="root" data-composition-id="scene-02" data-width="1920" data-height="1080" data-duration="17.88">
+        <div class="scene-wash"></div>
+        <div class="browser">
+          <div class="chrome">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="chrome-url">localhost:3000 — MandateForge console</span>
+          </div>
+          <div class="screen">
+            <img src="capture/02-header-connect.png" alt="Real MandateForge console capture: STEP 01 · CONNECT WALLET" />
+            <div class="screen-scan"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">STEP 01 · CONNECT WALLET</div>
+          <h2 class="title">Connect wallet</h2>
+          <div class="button-card">
+            <span class="click-label">CLICK</span>
+            <span class="button-text">Connect wallet</span>
+            <span class="click-ring"></span>
+          </div>
+          <div class="rule"></div>
+          <div class="bullets">
+        <div class="bullet"><span class="marker"></span><span>This capture harness has no injected MetaMask.</span></div>
+        <div class="bullet"><span class="marker"></span><span>A temporary local signer relay signs with Foundry.</span></div>
+        <div class="bullet"><span class="marker"></span><span>The address becomes the owner signer for approval and re-arm.</span></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="chips">
+        <span class="chip">TESTNET RELAY</span>
+        <span class="chip">OWNER SIGNER</span>
+          </div>
+          
+        </div>
+        <div class="scene-count">02 / 12</div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(".eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+      tl.fromTo(".title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+      tl.fromTo(".browser", { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.3);
+      tl.fromTo(".button-card", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 1.1);
+      tl.fromTo(".click-ring", { scale: 0.6, opacity: 0.9 }, { scale: 1.9, opacity: 0, duration: 0.85, ease: "power2.out" }, 1.75);
+      tl.to(".button-card", { scale: 0.97, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.75);
+      tl.fromTo(".bullet", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.18, ease: "power2.out" }, 2.2);
+      tl.fromTo(".chip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, ease: "power2.out" }, 3.0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-02"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

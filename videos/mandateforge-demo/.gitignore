@@ -1,0 +1,7 @@
+.hyperframes/artifacts/
+.hyperframes/cache/
+.hyperframes/*-lock/
+.hyperframes/history-id
+.hyperframes/video-state.json
+.hyperframes/render-outputs.json
+snapshots/
