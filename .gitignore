@@ -8,6 +8,7 @@ app/node_modules/
 app/.next/
 app/out/
 app/next-env.d.ts
+*.tsbuildinfo
 
 # Foundry
 contracts/out/
