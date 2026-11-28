@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "youtube",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:20.397Z"
+    },
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:20.515Z"
+    },
+    "language": {
+      "value": "en",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:20.630Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:20.751Z"
+    },
+    "storyboard": {
+      "value": "no",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:20.894Z"
+    },
+    "style_preset.faceless-explainer": {
+      "value": "code-editorial",
+      "confirmed_in": [
+        "mandateforge-proof"
+      ],
+      "updated_at": "2026-11-28T12:38:21.012Z"
+    }
+  },
+  "sightings": {}
+}

@@ -145,6 +145,10 @@ Approved weights are ETH `33.91%`, LINK `32.97%`, TAO `33.12%`. A 36% shock to o
 
 This matters for the thesis: the agent is not needed to notice “the market moved.” The on-chain contract recomputes every subscribed `Sync` and pauses on whichever approved rule breaks first.
 
+### Proof reel
+
+A silent 42-second, 1920×1080 proof reel walks through the claim, human approval, agent sleep, feed crash, Lasna enforcement, and the final vault pause with the verified hashes. The editable HyperFrames project and rendered MP4 live at [`videos/mandateforge-proof/`](videos/mandateforge-proof/) ([`renders/video.mp4`](videos/mandateforge-proof/renders/video.mp4)); all frame content is generated from the verified on-chain trail by `scripts/build-frames.mjs`, and the composition passes `npm run check` with zero errors.
+
 ---
 
 ## Rules enforced
@@ -165,5 +169,5 @@ A breach pauses the mandate locally *before* requesting the callback, so the dec
 - With no research key, citations are clearly labelled **illustrative fixtures** and carry no URL. Do not present them as live research.
 - The model is given the retrieved evidence and told never to invent a source. If the model call fails, a deterministic author produces the proposal and the UI says so.
 - No real trades are placed. “Pause” closes a gate on a demo vault; a human decides whether to re-arm.
-- The deployer key used for the testnet demo was pasted into a chat and must be rotated; it is git-ignored and never committed.
+- The deployer key used for the testnet demo was pasted into a chat. The local signing key file has been rotated and is git-ignored, but the on-chain owner of the deployed demo contracts remains the exposed address; do not treat these testnet contracts as a production key setup.
 - ThesisForge is a separate, already-submitted project and is not part of this build.

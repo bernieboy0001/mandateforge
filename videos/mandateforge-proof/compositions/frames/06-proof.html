@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>06-proof.html</title></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; overflow:hidden; font-family:monospace; color:#FAF9F5; }
+        .bg { position:absolute; inset:0; background:#181715; }
+        .bg:after { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(250,249,245,.055) 1px, transparent 1px),linear-gradient(90deg,rgba(250,249,245,.055) 1px, transparent 1px); background-size:80px 80px; }
+        .content { position:absolute; inset:0; padding:80px 96px; }
+        .wm { position:absolute; top:70px; right:96px; font-size:28px; letter-spacing:.2em; color:#CC785C; }
+        .chip { display:inline-block; font-size:24px; letter-spacing:.16em; text-transform:uppercase; color:#CC785C; border:1px solid rgba(250,249,245,.2); padding:12px 20px; }
+        .chip b { color:#FAF9F5; }
+        .hero { position:absolute; top:280px; left:96px; right:96px; font-family:serif; }
+        .quiet { font-size:74px; color:#88857e; margin-bottom:18px; }
+        .voltage { font-size:104px; color:#CC785C; line-height:1.02; }
+        .rail { position:absolute; left:96px; right:96px; bottom:92px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+        .rail div { border-top:1px solid rgba(250,249,245,.25); padding-top:18px; }
+        .rail span { display:block; font-size:20px; letter-spacing:.18em; opacity:.65; margin-bottom:10px; }
+        .rail code, .hash code, .trail code { font-size:23px; }
+        .sig { position:absolute; top:210px; left:96px; font-family:serif; font-size:56px; }
+        .sig span { color:#CC785C; }
+        .bars { position:absolute; top:370px; left:96px; width:980px; }
+        .bar-row { display:grid; grid-template-columns:90px 1fr 130px; align-items:center; gap:18px; font-size:30px; margin-bottom:26px; }
+        .bar-row i { display:block; height:16px; background:#CC785C; }
+        .bar-row b { text-align:right; font-size:26px; }
+        .sum { font-family:serif; font-size:52px; color:#CC785C; margin-top:20px; }
+        .rules { position:absolute; top:340px; right:96px; width:640px; }
+        .rules div { display:flex; justify-content:space-between; border-bottom:1px solid rgba(20,20,19,.18); padding:18px 0; font-size:28px; }
+        .rules code { display:block; margin-top:28px; font-size:20px; opacity:.7; }
+        .terminal { position:absolute; top:150px; left:96px; width:820px; background:#1F1E1B; border:1px solid rgba(250,249,245,.16); padding:30px 34px; }
+        .term-title { font-size:22px; letter-spacing:.14em; opacity:.7; border-bottom:1px solid rgba(250,249,245,.14); padding-bottom:16px; }
+        .term-code { font-size:46px; margin-top:28px; }
+        .term-code .red { color:#E8A55A; }
+        .term-msg { font-size:25px; line-height:1.5; margin-top:18px; opacity:.85; }
+        .path { position:absolute; right:80px; top:270px; width:760px; display:flex; align-items:center; justify-content:center; gap:18px; }
+        .node { border:1px solid rgba(250,249,245,.22); padding:26px 22px; text-align:center; font-size:28px; min-width:150px; }
+        .node small { display:block; font-size:18px; opacity:.6; margin-top:8px; }
+        .node.dim { opacity:.22; }
+        .node.live { border-color:#5DB8A6; color:#5DB8A6; }
+        .arrow { font-size:30px; opacity:.7; }
+        .caption { position:absolute; right:80px; bottom:150px; width:760px; text-align:center; font-family:serif; font-size:42px; color:#5DB8A6; }
+        #f4-chart { position:absolute; top:250px; left:96px; width:1728px; height:520px; }
+        .flat { stroke:#5DB8A6; stroke-width:5; fill:none; stroke-dasharray:700; stroke-dashoffset:700; }
+        .drop { stroke:#E8A55A; stroke-width:7; fill:none; stroke-dasharray:900; stroke-dashoffset:900; }
+        .mark { fill:#E8A55A; font-family:monospace; font-size:58px; }
+        .log { position:absolute; left:96px; bottom:190px; font-size:24px; opacity:.75; }
+        .readouts { position:absolute; left:96px; right:96px; bottom:70px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+        .readouts span { display:block; font-size:18px; letter-spacing:.16em; opacity:.6; }
+        .readouts b { display:block; font-size:38px; margin-top:8px; }
+        .flow { position:absolute; top:300px; left:96px; right:96px; display:flex; align-items:center; justify-content:space-between; }
+        .flow .node { color:#141413; border-color:rgba(20,20,19,.28); min-width:230px; }
+        .flow .node.hot { color:#141413; }
+        .flow .node small { color:#66635e; }
+        .flow .arrow { color:#CC785C; font-size:42px; }
+        .events { position:absolute; top:520px; left:96px; font-size:25px; }
+        .events div { margin-bottom:12px; }
+        .stat { position:absolute; right:96px; top:500px; text-align:right; }
+        .stat span { display:block; font-size:20px; letter-spacing:.18em; opacity:.6; }
+        .stat b { font-family:serif; font-size:92px; color:#CC785C; }
+        .stat em { display:block; font-size:24px; }
+        .hash { position:absolute; right:96px; bottom:100px; font-size:21px; opacity:.65; }
+        .gate { position:absolute; top:250px; left:96px; width:700px; }
+        .gate span { display:block; font-size:22px; letter-spacing:.2em; opacity:.6; }
+        .gate b { display:block; font-family:serif; font-size:150px; color:#5DB8A6; line-height:1; }
+        .states { position:absolute; top:280px; right:96px; width:820px; }
+        .states div { display:flex; justify-content:space-between; border-bottom:1px solid rgba(250,249,245,.16); padding:20px 0; font-size:28px; }
+        .states b { color:#FAF9F5; }
+        .trail { position:absolute; left:96px; right:96px; bottom:150px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+        .trail span { display:block; font-size:18px; letter-spacing:.16em; opacity:.6; margin-bottom:8px; }
+        .honesty { position:absolute; left:96px; right:96px; bottom:70px; text-align:center; font-size:22px; color:#CC785C; }
+        /* Reading-text floor: every label on this evidence reel stays >=28px. */
+        .chip, .rail span, .rail code, .hash code, .trail code, .bar-row b, .rules code,
+        .term-title, .term-msg, .node small, .log, .readouts span, .events,
+        .stat span, .stat em, .hash, .gate span, .trail span, .honesty { font-size:28px; }
+      </style>
+      <div id="root" data-composition-id="06-proof" data-width="1920" data-height="1080" data-duration="7">
+        <div id="frame-bg" class="clip bg" data-start="0" data-duration="7"></div>
+        <div id="frame-content" class="clip content" data-start="0" data-duration="7">
+      <div id="f6-gate" class="gate"><span>VAULT GATE</span><b>PAUSED</b></div>
+      <div id="f6-states" class="states">
+        <div><span>pauseCount</span><b>1</b></div>
+        <div><span>drawdown</span><b>1220 / 1500</b></div>
+        <div><span>drift</span><b>918 / 800</b></div>
+        <div><span>position</span><b>3772 / 5000</b></div>
+      </div>
+      <div id="f6-trail" class="trail">
+        <div><span>ORIGIN</span><code>0x418faf63…ead7ef</code></div>
+        <div><span>ENFORCER</span><code>0xd5d76a95…d6c6b</code></div>
+        <div><span>DESTINATION</span><code>0x049a66f1…b645</code></div>
+      </div>
+      <div id="f6-honesty" class="honesty">testnet fixture · no trades · human re-arms</div></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        
+      tl.fromTo("#f6-gate span", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#f6-gate b", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 0.7);
+      tl.fromTo("#f6-states > div", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, stagger: 0.24, ease: "power3.out" }, 2.0);
+      tl.fromTo("#f6-trail > div", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.26, ease: "power3.out" }, 3.6);
+      tl.fromTo("#f6-honesty", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 4.6);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["06-proof"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

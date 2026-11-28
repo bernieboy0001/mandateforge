@@ -1,0 +1,40 @@
+MandateForge: AI authors a research-backed basket and the exact rules that would make you exit or pause. Reactive remembers those rules on-chain and enforces them across chains with no keepers, no bots, and no AI required after approval.
+
+Demo claim: sleep the agent, crash the market, and the destination vault still pauses.
+
+Deployed stack:
+- Reactive enforcer on Lasna: 0x99875866b9642Ad4693580286C7F16d043772bc8
+- Destination vault on Sepolia: 0x04371C54613e689B713A20F9F60D6A94a956D9E7
+- ETH mock feed on Sepolia: 0xf525628748Fd1d6718CAf6Bbb1890db8FA4b6827
+- Callback proxy on Sepolia: 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4
+- Lasna system contract: 0x8888888888888888888888888888888888888888
+
+Approved mandate:
+- Weights: ETH 33.91%, LINK 32.97%, TAO 33.12% (sum 10,000 bps).
+- Limits: max drift 800 bps, max drawdown 1500 bps, max single position 5000 bps.
+- Evidence hash: 0x1841858dd2eb6d7a43a5fb96ce331d4955bcb130c514e289cea068dd1494917d9
+
+Agent asleep proof:
+- GET /api/mandate returns 503 with error agent_offline and message "The mandate agent is offline. No proposal can be generated."
+
+Verified on-chain trail:
+- Feed reset to approved baseline: 0x84e9a8c4d96298d559e72e699b63e58738ff9abd00c2912bd5dcf8c12e697c90
+- Origin Sync, ETH minus 36 percent: 0x418faf6386e7433653d7a0f7061b13cdbb71ac06f0f5d39ac384ff4534ead7ef
+- react plus BreachDetected plus CallbackRequest on Lasna: 0xd5d76a955f9e573451c40fa300ec72532ce36b33859780182ef359b7976edc6b
+- pause plus AllocationsPaused on Sepolia: 0x049a66f192632e969ee2bb55a55b090d4e5cdff8c6ea09cd7b546b3c0aaeb645
+
+Observed final state:
+- vaultPaused true, pauseCount 1
+- NAV 8779 bps
+- drawdown 1220 bps (below the 1500 bps limit)
+- drift 918 bps (above the 800 bps limit)
+- largest position 3772 bps (below the 5000 bps limit)
+
+Why the breach fired:
+A 36 percent shock to only the ETH leg at 33.91 percent weight implies a NAV drawdown of about 12.21 percent, observed 12.20 percent after rounding. That is below the 15 percent drawdown limit. The pause was triggered by drift: the ETH weight fell to roughly 24.2 percent, an absolute drift of 9.18 percent against the 8 percent limit.
+
+Honesty:
+- Price feeds are mock Uniswap-V2-shaped pairs; the event topic and payload are byte-identical to a real Sync, but the venue is a testnet fixture.
+- With no research key, citations are clearly labelled illustrative fixtures and carry no URL.
+- No real trades are placed. Pause closes a gate on a demo vault; a human decides whether to re-arm.
+- The deployer key used for the testnet demo was pasted into a chat; the local key file was rotated, but the on-chain owner remains the exposed address.
