@@ -4,6 +4,8 @@
 
 Built for the Reactive Omni Buildathon (“Reactive Meets AI”). The demo’s central moment is deliberately blunt: **sleep the agent, crash the market, and the destination vault still pauses.**
 
+Repository: https://github.com/bernieboy0001/mandateforge
+
 ---
 
 ## What exists
