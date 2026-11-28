@@ -1,0 +1,61 @@
+﻿{
+  "deployer": "0x91029D52f9c6DD72c07Df5C1b08F51153b4782B8",
+  "lasnaChainId": 5318007,
+  "sepoliaChainId": 11155111,
+  "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+  "systemContract": "0x8888888888888888888888888888888888888888",
+  "reactive": {
+    "address": "0x99875866b9642Ad4693580286C7F16d043772bc8",
+    "tx": null,
+    "fundTx": "0x347cb0dc35e739eae29548f9228b3e02c5f77042670956a9d8286ca38c51b62c",
+    "resumeTx": "0x7488bb00756afd2603903a77312900113b75f6688b254e15a3dfe47061b242fc"
+  },
+  "vault": {
+    "address": "0x04371C54613e689B713A20F9F60D6A94a956D9E7",
+    "tx": "0x781220c8072ad85946045f85409907c3b145fd85e1a125ec3d2462906b66a324",
+    "callbackFundTx": "0x51d97a952f314a11b9ccdd4e092bc7ec1e8fe38c2b4a119b5b9ca9ecdff044aa"
+  },
+  "feeds": [
+    {
+      "symbol": "ETH",
+      "address": "0xf525628748Fd1d6718CAf6Bbb1890db8FA4b6827",
+      "reserve0": "1000000000000000000",
+      "reserve1": "2000000000000000000000"
+    },
+    {
+      "symbol": "LINK",
+      "address": "0x14f9Fc657d6Fc28fc595e5141A803b265a79DAC8",
+      "reserve0": "1000000000000000000",
+      "reserve1": "20000000000000000000"
+    },
+    {
+      "symbol": "TAO",
+      "address": "0x9234303bbF840ab3C37cAB480511896CFd906Ef8",
+      "reserve0": "1000000000000000000",
+      "reserve1": "400000000000000000000"
+    }
+  ],
+  "approvalTxs": {
+    "addFeedEth": "0x05edbd2bf1045bb2ec555c93d45c0c1f10f4a074840b446b3476b32598130aee",
+    "addFeedLink": "0xbe920a07154987a0ded5eced1c3534e1fe0832dfb9072153d6e56c735108b653",
+    "addFeedTao": "0xabe8ee3348b0ef5b0c032b835e914dcc96307b3089600ae02f9bdf8592b8da95",
+    "approveMandate": "0x4b8e674685c027798225a8fef1e1ca88d3ac8ace0dc5ad8de853906c19bf03b1"
+  },
+  "setDestinationTx": "0xa295a167db46e44d3a089c8ac398614388ce292d4e7b6b0688059c1c66a527b6",
+  "demo": {
+    "agentOfflineResponse": "503 agent_offline",
+    "resetFeedTx": "0x84e9a8c4d96298d559e72e699b63e58738ff9abd00c2912bd5dcf8c12e697c90",
+    "crashFeedTx": "0x418faf6386e7433653d7a0f7061b13cdbb71ac06f0f5d39ac384ff4534ead7ef",
+    "reactiveBreachTx": "0xd5d76a955f9e573451c40fa300ec72532ce36b33859780182ef359b7976edc6b",
+    "vaultPauseTx": "0x049a66f192632e969ee2bb55a55b090d4e5cdff8c6ea09cd7b546b3c0aaeb645",
+    "observed": {
+      "vaultPaused": true,
+      "pauseCount": 1,
+      "navBps": 8779,
+      "drawdownBps": 1220,
+      "driftBps": 918,
+      "positionBps": 3772
+    }
+  },
+  "envLocal": "C:\\Users\\delig\\OneDrive\\Documents\\Default Project\\mandateforge\\app\\.env.local"
+}
