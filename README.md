@@ -6,6 +6,8 @@ Built for the Reactive Omni Buildathon (“Reactive Meets AI”). The demo’s c
 
 Repository: https://github.com/bernieboy0001/mandateforge
 
+Live console: https://mandateforge.vercel.app — public, no Vercel login required. The five `NEXT_PUBLIC_*` contract/RPC values are configured in the Vercel project for all environments; the browser still needs an injected wallet for owner-only approve/re-arm transactions.
+
 ---
 
 ## What exists

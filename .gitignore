@@ -18,3 +18,5 @@ contracts/lib/
 # OS
 .DS_Store
 Thumbs.db
+
+.vercel
